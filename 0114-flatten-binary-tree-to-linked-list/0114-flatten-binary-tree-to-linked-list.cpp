@@ -12,24 +12,43 @@
 
 // We are not supposed to build LL node by node rather rearrange the given Binary tree to obtain the LL.
 // Approach-I (Recursive)
+// class Solution {
+//     TreeNode* prev = NULL;
+// public:
+//     void flatten(TreeNode* root) {
+    
+//         if(root==NULL) return;
+//         // Follow right->left->root
+//         flatten(root->right);
+//         flatten(root->left);
+
+//         root->right = prev; // Rearranging
+//         root->left = NULL;
+//         prev = root;
+
+//     }
+// };
+
+// Approach-II (Iterative stack based)
 class Solution {
-    TreeNode* prev = NULL;
 public:
     void flatten(TreeNode* root) {
-    
         if(root==NULL) return;
-        // Follow right->left->root
-        flatten(root->right);
-        flatten(root->left);
+        stack<TreeNode*> st;
+        st.push(root);
+        while(!st.empty()){
+            TreeNode* node = st.top();
+            st.pop();
+            if(node->right) st.push(node->right);
+            if(node->left) st.push(node->left);
 
-        root->right = prev; // Rearranging
-        root->left = NULL;
-        prev = root;
-
+            if(!st.empty()) {node->right = st.top();}
+            node->left = NULL;
+        }
     }
 };
 
-
+// Approach-III (Morris)
 // class Solution {
 // public:
 //     void flatten(TreeNode* root) {
