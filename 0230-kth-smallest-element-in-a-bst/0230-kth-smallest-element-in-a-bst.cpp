@@ -10,6 +10,7 @@
  * };
  */
 
+// 1.Brute
 class Solution {
 private:
     void inorder(TreeNode* root,vector<int> &arr){
@@ -22,15 +23,7 @@ public:
     int kthSmallest(TreeNode* root, int k) {
         vector<int> arr;
         inorder(root,arr);
-        int ans = -1;
-        for(int i=0;i<arr.size();i++){
-            if(i+1==k) {
-                ans = arr[i];
-                break;}
-            // if(arr[i]){
-            //     i++;
-            // }
-        }
-    return ans;
+ 
+    return arr[k-1];
     }
 };
