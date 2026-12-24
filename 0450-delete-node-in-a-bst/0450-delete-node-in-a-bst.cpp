@@ -14,12 +14,15 @@
 class Solution {
 private:
     TreeNode* helper(TreeNode* node){
-        if(node->left==NULL) return node->right;
-        if(node->right==NULL) return node->left;
+        TreeNode *left = node->left;
+        TreeNode *right = node->right;
+        if(left==NULL) { delete node; return right; }
+        if(right==NULL) { delete node; return left; }
 
-        TreeNode* Rightmost = findrightmost(node->left);
-        Rightmost->right = node->right;
-        return node->left;
+        TreeNode* Rightmost = findrightmost(left);
+        Rightmost->right = right;
+        delete node;
+        return left;
     }
     TreeNode* findrightmost(TreeNode* leftchild){
         if(leftchild->right==NULL) return leftchild;
