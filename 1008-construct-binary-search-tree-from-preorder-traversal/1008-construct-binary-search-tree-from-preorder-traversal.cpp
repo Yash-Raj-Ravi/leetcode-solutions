@@ -1,0 +1,52 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+
+
+class Solution {
+private:
+TreeNode* buildHelper(vector<int>& preorder,int preStart,int preEnd, vector<int>& inorder,int InStart,int InEnd,map<int,int> &Inorder_mapped){
+
+    if(preStart>preEnd || InStart>InEnd) return NULL;
+    
+    TreeNode* root = new TreeNode(preorder[preStart]);
+    int InRoot_idx = Inorder_mapped[root->val];
+    int nums_Left = InRoot_idx - InStart; // Total Numbers towrads left of root in Inorder.
+
+
+    root->left = buildHelper(preorder,preStart+1,preStart+nums_Left,inorder,InStart,InRoot_idx-1,Inorder_mapped);
+    root->right = buildHelper(preorder,preStart+nums_Left+1,preEnd,inorder,InRoot_idx+1,InEnd,Inorder_mapped);
+
+    return root;
+}
+public:
+    TreeNode* bstFromPreorder(vector<int>& preorder) {
+        vector<int> inorder = preorder;
+        sort(inorder.begin(),inorder.end());
+
+        map<int,int> Inorder_mapped; // Helps in finding root position in inorder after getting root value at start of preorder.
+        for(int i=0;i<inorder.size();i++){
+            Inorder_mapped[inorder[i]] = i;
+        }
+        TreeNode* root = buildHelper(preorder,0,preorder.size()-1,inorder,0,inorder.size()-1,Inorder_mapped);
+        return root;
+
+
+    }
+};
+
+
+// class Solution {
+// public:
+//     TreeNode* bstFromPreorder(vector<int>& preorder) {
+        
+//     }
+// };
