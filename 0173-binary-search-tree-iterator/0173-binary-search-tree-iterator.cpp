@@ -41,7 +41,9 @@
 class BSTIterator {
 private:
     void pushALL(TreeNode* root){
-        for(;root!=NULL; st.push(root), root=root->left);
+        while(root!=NULL) {
+            st.push(root), root=root->left;
+        }
     }
 public:
 stack<TreeNode*> st;
