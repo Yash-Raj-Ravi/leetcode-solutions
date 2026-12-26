@@ -10,35 +10,35 @@
  * };
  */
 
-// 1.Brute (BST contruction through node by node insertion following BST property starting from 1st value(root) of given preorder.)
-class Solution {
-public:
-    TreeNode* bstFromPreorder(vector<int>& preorder) {
-        TreeNode* root = new TreeNode(preorder[0]);
-        for(int i=1;i<preorder.size();i++){
-            TreeNode* t = root;
-            while(true){
-                if(t->val < preorder[i]){
-                    if(!t->right){
-                        t->right = new TreeNode(preorder[i]);
-                        break;
-                        }
-                    else
-                    t = t->right;
-                }
-                else{
-                    if(!t->left) {
-                        t->left = new TreeNode(preorder[i]);
-                        break;
-                        }
-                    else
-                    t = t->left;
-                }
-        }
-        }
-        return root;
-    }
-};
+// // 1.Brute (BST contruction through node by node insertion following BST property starting from 1st value(root) of given preorder.)
+// class Solution {
+// public:
+//     TreeNode* bstFromPreorder(vector<int>& preorder) {
+//         TreeNode* root = new TreeNode(preorder[0]);
+//         for(int i=1;i<preorder.size();i++){
+//             TreeNode* t = root;
+//             while(true){
+//                 if(t->val < preorder[i]){
+//                     if(!t->right){
+//                         t->right = new TreeNode(preorder[i]);
+//                         break;
+//                         }
+//                     else
+//                     t = t->right;
+//                 }
+//                 else{
+//                     if(!t->left) {
+//                         t->left = new TreeNode(preorder[i]);
+//                         break;
+//                         }
+//                     else
+//                     t = t->left;
+//                 }
+//         }
+//         }
+//         return root;
+//     }
+// };
 
 // 2.Better
 // class Solution {
@@ -72,10 +72,24 @@ public:
 //     }
 // };
 
+// 3.Optimal
+// Using Upper bound value and a pointer to traverse the preorder array fully.
+// Bound value updates while moving left
+class Solution {
+public:
+    TreeNode* bstFromPreorder(vector<int>& preorder) {
+        int i = 0; // Pointer to traverse array.
+        return build(preorder,i,INT_MAX); // Upper bound initialized to INT_MAX.
+    }
+private:
+    TreeNode* build(vector<int>& preorder,int &i,int bound) // i will change so passed by reference.
+    {
+        if(i==preorder.size() || preorder[i]>bound) return NULL;
 
-// class Solution {
-// public:
-//     TreeNode* bstFromPreorder(vector<int>& preorder) {
-        
-//     }
-// };
+        TreeNode* root = new TreeNode(preorder[i++]);
+        root->left = build(preorder,i,root->val);
+        root->right = build(preorder,i,bound);
+
+        return root;
+    }
+};
