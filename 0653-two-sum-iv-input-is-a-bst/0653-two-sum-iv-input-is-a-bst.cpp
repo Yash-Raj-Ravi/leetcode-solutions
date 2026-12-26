@@ -38,7 +38,7 @@
 //     }
 // };
 
-// 2.Optimal
+//2.Better
 class Solution {
 private:
     void inorder(TreeNode* root,vector<int> &arr){
@@ -50,18 +50,45 @@ private:
     }
 public:
     bool findTarget(TreeNode* root, int k) {
-        unordered_map<int,int> mp;
         vector<int> arr;
         inorder(root,arr);
         int n = arr.size();
+        int left = 0; int right = n-1;
 
-        for(int i=0;i<n;i++){
-            int complement = k - arr[i];
-            if(mp.find(complement)!=mp.end()){
-                return true;
-            }
-            mp[arr[i]] = i;
+        while(left<right){
+            if(arr[left]+arr[right] == k) return true;
+            else if(arr[left]+arr[right] < k) left++;
+            else right--;
         }
-    return false;
+
+        return false;
     }
 };
+
+// // 2.Optimal
+// class Solution {
+// private:
+//     void inorder(TreeNode* root,vector<int> &arr){
+//         if(!root) return;
+
+//         inorder(root->left,arr);
+//         arr.push_back(root->val);
+//         inorder(root->right,arr);
+//     }
+// public:
+//     bool findTarget(TreeNode* root, int k) {
+//         unordered_map<int,int> mp;
+//         vector<int> arr;
+//         inorder(root,arr);
+//         int n = arr.size();
+
+//         for(int i=0;i<n;i++){
+//             int complement = k - arr[i];
+//             if(mp.find(complement)!=mp.end()){
+//                 return true;
+//             }
+//             mp[arr[i]] = i;
+//         }
+//     return false;
+//     }
+// };
