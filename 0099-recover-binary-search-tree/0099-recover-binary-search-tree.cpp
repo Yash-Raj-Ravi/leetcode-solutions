@@ -52,6 +52,7 @@ private:
     void inorder(TreeNode* root){
         if(!root) return;
         inorder(root->left);
+        
         if(prev && root->val < prev->val){
             if(first==NULL){
             first = prev; middle = root;
@@ -67,7 +68,7 @@ private:
     }
 public:
     void recoverTree(TreeNode* root) {
-        first = middle= second= NULL;
+        first = middle = second= NULL;
         prev = new TreeNode(INT_MIN);
         inorder(root);
 
