@@ -69,7 +69,7 @@ private:
 public:
     void recoverTree(TreeNode* root) {
         first = middle = second= NULL;
-        prev = new TreeNode(INT_MIN);
+        prev = NULL;
         inorder(root);
 
         if(second) swap(first->val,second->val);
